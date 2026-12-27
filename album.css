@@ -143,3 +143,52 @@ a:not(.ticket,.btn,.top a){color:var(--accent)}
 .al-work{row-gap:36px}
 @media(min-width:861px) and (max-width:1100px){.al-work{row-gap:60px}}
 @media(max-width:860px){.al-work{row-gap:28px}}
+/* Intro: big headline on the left, song and short text beside it */
+.al-head h1 .ln{display:inline;white-space:normal}
+@media(min-width:1021px){
+ .al-head{display:grid;grid-template-columns:auto minmax(300px,380px);justify-content:space-between;column-gap:clamp(32px,5vw,96px);align-items:stretch;padding-block:clamp(48px,5.5vw,88px) clamp(48px,5vw,72px)}
+ .al-head h1{font-size:clamp(62px,6.2vw,96px);max-width:none;margin:0}
+ .al-head h1 .ln{display:block;white-space:nowrap}
+ .al-row{display:flex;flex-direction:column;align-items:stretch;gap:20px;margin:0;padding-block:.6em .4em}
+ .al-row>p{max-width:none;font-size:16px}
+ .al-np{order:-1;margin-bottom:auto;width:auto}
+ .al-np p{flex:1;min-width:0}
+}
+@media(min-width:1021px){
+ .al-head{grid-template-columns:auto minmax(348px,384px);column-gap:clamp(28px,4.5vw,88px)}
+ .al-head h1{font-size:clamp(56px,5.7vw,90px)}
+ .al-np{gap:12px}
+ .al-np strong{white-space:nowrap}
+}
+/* About photo is as tall as the bio text beside it */
+.al-bio>p:last-child{margin-bottom:0}
+@media(min-width:1021px){.al-photo{align-self:stretch;justify-self:start;width:auto;max-width:100%;margin-block:6px;box-sizing:border-box}}
+/* Medium screens: small text under the headline */
+@media(min-width:561px) and (max-width:1020px){
+ .al-row{gap:22px var(--g)}
+ .al-row>p{font-size:15px}
+ .al-np{padding:10px 14px 10px 10px;gap:14px}
+ .al-np strong{font-size:15px}
+ .al-np small,.al-np p span{font-size:13px}
+ .al-art{width:52px;height:52px}
+ .al-np button{width:44px;height:44px}
+}
+/* Even spacing between the song and the two text blocks */
+@media(min-width:1021px){
+ .al-head{grid-template-columns:auto minmax(366px,384px)}
+ .al-head h1{font-size:clamp(54px,5.5vw,90px)}
+ .al-row{justify-content:space-between}
+ .al-np{margin-bottom:0}
+ .al-np p{flex:1 0 auto}
+}
+/* Song sits under the two text blocks */
+@media(min-width:1021px){.al-np{order:0}}
+/* One intro paragraph, like the main site */
+@media(min-width:561px) and (max-width:1020px){.al-row>.al-intro{grid-column:1/-1;max-width:62ch}}
+.al-intro{text-wrap:pretty}
+/* Song above the paragraph, both sitting at the bottom of the headline */
+@media(min-width:1021px){
+ .al-head{align-items:end;align-items:last baseline}
+ .al-row{justify-content:flex-end;gap:24px;padding-block:0}
+ .al-np{order:-1}
+}
