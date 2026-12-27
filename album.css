@@ -116,3 +116,30 @@ a:not(.ticket,.btn,.top a){color:var(--accent)}
 .persona .pc-name,.persona li::marker,.pc-quote svg{color:#2545c9}
 @media(max-width:860px){.al-skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.al-skills{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* Hidden Spotify player, controlled by the play button */
+.song-player{position:fixed;left:0;bottom:0;width:300px;height:80px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+/* Less empty space between the intro and the first project */
+.al-head{padding-bottom:clamp(32px,4vw,48px)}
+.al-work{padding-top:24px}
+.al-proj:first-child{margin-top:clamp(-56px,-4vw,-20px)}
+/* Medium screens: larger intro that fills the width */
+@media(min-width:1021px){.al-head h1{font-size:clamp(62px,5.4vw,78px)}}
+@media(min-width:561px) and (max-width:1020px){
+ .al-head{padding-top:clamp(36px,5vw,56px)}
+ .al-head h1{font-size:clamp(44px,8vw,74px);max-width:none}
+ .al-row{gap:28px var(--g)}
+ .al-row>p{font-size:18px;max-width:none}
+ .al-np{width:auto;padding:14px 18px 14px 14px;gap:18px}
+ .al-np p{flex:1}
+ .al-np strong{font-size:19px}
+ .al-np small,.al-np p span{font-size:15px}
+ .al-art{width:68px;height:68px}
+ .al-np button{width:52px;height:52px}
+ .al-meta>p:not(.al-yr){font-size:17px}
+ .al-meta dl{font-size:16px}
+}
+@media(min-width:861px) and (max-width:1100px){.al-proj:first-child{margin-top:0}}
+/* Projects closer together */
+.al-work{row-gap:36px}
+@media(min-width:861px) and (max-width:1100px){.al-work{row-gap:60px}}
+@media(max-width:860px){.al-work{row-gap:28px}}
