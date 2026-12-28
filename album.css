@@ -192,3 +192,25 @@ a:not(.ticket,.btn,.top a){color:var(--accent)}
  .al-row{justify-content:flex-end;gap:24px;padding-block:0}
  .al-np{order:-1}
 }
+/* Header spacing follows the main site: fixed gap after the headline, text fills the rest */
+@media(min-width:1021px){
+ .al-head{grid-template-columns:max-content minmax(0,1fr);justify-content:normal;column-gap:clamp(56px,6.2vw,110px)}
+ .al-head h1{font-size:clamp(54px,5.3vw,101px)}
+ .al-row>.al-intro{font-size:14px;line-height:1.7}
+ .al-np{align-self:flex-start;width:max-content;max-width:100%}
+}
+/* No extra color: cream everywhere the blue was */
+:root{--accent:var(--fg);--fill:var(--fg);--blue:var(--fg)}
+::selection{background:var(--fg);color:var(--bg)}
+.btn:hover,.btn:focus-visible,.flow-ctl button:focus-visible{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.al-np button:hover,.al-np button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+@media(hover:hover){
+ a:not(.ticket,.btn,.top a):hover{color:var(--muted)}
+ .flow-ctl button:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+}
+.persona .pc-name,.persona li::marker,.pc-quote svg{color:#33312c}
+.compare-handle{background:var(--fg);box-shadow:0 0 0 1px #0d0d0c99}
+.compare-handle svg{background:var(--fg);color:#161616;box-shadow:0 0 0 1px #0d0d0c99}
+.phone button:focus-visible{outline-color:#161616}
+.phone.lit button{box-shadow:0 0 0 2px #161616,inset 0 0 0 99px #16161622}
+.btn:hover,.btn:focus-visible{background:#c9c3b7;border-color:#c9c3b7;color:var(--bg)}
