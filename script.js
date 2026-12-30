@@ -1,3 +1,19 @@
+// Page navigation
+const home = document.getElementById("home"),
+  pages = [...document.querySelectorAll(".page")];
+function route(first) {
+  const id = location.hash.slice(1),
+    page = pages.find((p) => p.id === "p-" + id);
+  home.hidden = !!page;
+  pages.forEach((p) => (p.hidden = p !== page));
+  if (page) {
+    scrollTo({ top: 0, behavior: "instant" });
+    if (first !== true) page.querySelector("h1").focus({ preventScroll: true });
+  } else if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  else scrollTo({ top: 0, behavior: "instant" });
+}
+addEventListener("hashchange", route);
+route(true);
 if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches)
   document.querySelectorAll("a.ticket,.portrait,.gallery figure").forEach((t) => {
     t.onpointermove = (e) => {
@@ -9,6 +25,48 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
     t.onpointerleave = () => (t.style.transform = "");
   });
 
+// Sample sound button
+(() => {
+  const b = document.getElementById("play"),
+    icon = document.getElementById("icon");
+  let ctx, timer;
+  function set(on) {
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", on ? "Stop sample sound" : "Play sample sound");
+    icon.setAttribute("d", on ? "M2 2h8v8H2z" : "M2 1l9 5-9 5z");
+  }
+  function stop() {
+    clearTimeout(timer);
+    ctx && ctx.close();
+    ctx = null;
+    set(false);
+  }
+  addEventListener("hashchange", () => {
+    if (ctx) stop();
+  });
+  b.onclick = () => {
+    if (ctx) return stop();
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
+    ctx = new A();
+    set(true);
+    [262, 330, 392, 494, 440, 392, 330, 294].forEach((f, i) => {
+      const o = ctx.createOscillator(),
+        g = ctx.createGain(),
+        t = ctx.currentTime + i * 0.32;
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.12, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.55);
+    });
+    timer = setTimeout(stop, 3200);
+  };
+})();
+
 // Song player. The play button controls a hidden Spotify player
 (() => {
   const TRACK = "40JQMs7D25XNqopygLGS42",
@@ -16,7 +74,8 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   const b = document.getElementById("play"),
     icon = document.getElementById("icon"),
     slot = document.getElementById("song-slot");
-  if (!b || !slot) return;
+  // On claude.ai the button plays a short sample tune instead, because Spotify is blocked there
+  if (!b || !slot || /claude|anthropic/.test(location.hostname) || !location.hostname) return;
   let player,
     ready = false,
     started = false,
@@ -683,7 +742,31 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // Now playing bars follow the play button
 (() => {
   const b = document.getElementById("play"), np = document.getElementById("np");
-  if (!b || !np) return;
   new MutationObserver(() => np.classList.toggle("on", b.getAttribute("aria-pressed") === "true"))
     .observe(b, { attributeFilter: ["aria-pressed"] });
 })();
+
+// Header stickers can be dragged around
+document.querySelectorAll(".stk").forEach((s) => {
+  let x = 0,
+    y = 0,
+    from = null;
+  s.onpointerdown = (e) => {
+    if (e.button) return;
+    e.preventDefault();
+    from = [e.clientX - x, e.clientY - y];
+    s.setPointerCapture(e.pointerId);
+    s.classList.add("held");
+  };
+  s.onpointermove = (e) => {
+    if (!from) return;
+    x = e.clientX - from[0];
+    y = e.clientY - from[1];
+    s.style.setProperty("--x", x + "px");
+    s.style.setProperty("--y", y + "px");
+  };
+  s.onpointerup = s.onpointercancel = () => {
+    from = null;
+    s.classList.remove("held");
+  };
+});
