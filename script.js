@@ -687,28 +687,3 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   new MutationObserver(() => np.classList.toggle("on", b.getAttribute("aria-pressed") === "true"))
     .observe(b, { attributeFilter: ["aria-pressed"] });
 })();
-
-// Header stickers can be dragged around
-document.querySelectorAll(".stk").forEach((s) => {
-  let x = 0,
-    y = 0,
-    from = null;
-  s.onpointerdown = (e) => {
-    if (e.button) return;
-    e.preventDefault();
-    from = [e.clientX - x, e.clientY - y];
-    s.setPointerCapture(e.pointerId);
-    s.classList.add("held");
-  };
-  s.onpointermove = (e) => {
-    if (!from) return;
-    x = e.clientX - from[0];
-    y = e.clientY - from[1];
-    s.style.setProperty("--x", x + "px");
-    s.style.setProperty("--y", y + "px");
-  };
-  s.onpointerup = s.onpointercancel = () => {
-    from = null;
-    s.classList.remove("held");
-  };
-});
