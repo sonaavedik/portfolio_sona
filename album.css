@@ -327,3 +327,26 @@ a:not(.ticket,.btn,.top a){color:var(--accent)}
 .fs-head .al-np small{display:block;font-size:13px;line-height:1.3}
 .fs-head .al-np{padding:8px 10px 8px 8px}
 .fs-head .al-art{width:54px;height:54px}
+/* Mealy usability issues chart */
+.page figure.sev{grid-column:2/-1;margin:20px 0 0;padding:clamp(16px,2vw,26px);border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.sev table{width:100%;border-collapse:collapse;font-size:15px}
+.sev caption{padding-bottom:16px;text-align:left}
+.sev caption b{display:block;font-weight:600;font-size:17px}
+.sev caption span,.sev figcaption{color:var(--muted);font-size:14px}
+.sev th,.sev td{padding:10px 8px;border-top:1px solid var(--line);font-weight:400;text-align:left;vertical-align:middle}
+.sev thead th{padding-block:0 8px;border:0;color:var(--muted);font-size:13px;vertical-align:bottom}
+.sev th:first-child{padding-left:0}
+.sev .f,.sev thead th:nth-child(2),.sev thead th:nth-child(3){width:72px;text-align:center}
+.sev .s,.sev thead th:last-child{width:170px;padding-right:0;padding-left:24px;white-space:nowrap}
+.sev .f i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid #a9a69e;vertical-align:middle}
+.sev .f i.on{background:var(--fg);border-color:var(--fg)}
+.sev .pips{display:inline-flex;gap:3px;margin-right:10px;vertical-align:middle}
+.sev .pips i{width:18px;height:10px;border-radius:2px;background:#dfdcd5}
+.sev .pips i.on{background:#4b74dc}
+.sev td b{font-weight:600}
+.page figure.sev figcaption{position:static;margin:14px 0 0;padding:0;background:none;text-align:left;font-size:14px;line-height:1.5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:900px){.page figure.sev{grid-column:1}}
+@media(max-width:560px){.sev table{font-size:14px}.sev th,.sev td{padding-inline:4px}.sev .f,.sev thead th:nth-child(2),.sev thead th:nth-child(3){width:44px}.sev .s,.sev thead th:last-child{width:86px;padding-left:10px;white-space:normal}.sev .pips{gap:2px;margin-right:6px}.sev .pips i{width:9px}.sev .s{white-space:nowrap}}
+/* Testing section: text as wide as the chart */
+.page .block.testing :is(p,ul){max-width:none}

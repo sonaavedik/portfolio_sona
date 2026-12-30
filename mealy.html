@@ -6,8 +6,8 @@
 <title>Mealy | Sona Avedikian</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="img/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700&family=Manrope:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
-<link rel="stylesheet" href="album.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="album.css?v=14">
 </head>
 <body>
 <!-- Header and navigation -->
@@ -432,7 +432,7 @@
       loading="lazy"
     />
   </div>
-  <div class="block pic">
+  <div class="block testing">
     <h2>Testing and iteration</h2>
     <div>
       <p>
@@ -463,12 +463,22 @@
         </li>
       </ul>
     </div>
-    <img
-      class="shot"
-      src="img/mealy-testing.jpg"
-      alt="The food allergies question as a wireframe and in the final design, which adds a None option and uses checkboxes instead of circles"
-      loading="lazy"
-    />
+    <figure class="sev">
+      <table>
+        <caption><b>Three of the seven issues came up in both tests</b><span>Each time, both testers gave the same severity.</span></caption>
+        <thead><tr><th scope="col">Issue</th><th scope="col">Test 1</th><th scope="col">Test 2</th><th scope="col">Severity (1 to 5)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No “None” option for allergies</th><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3</b></td></tr>
+          <tr><th scope="row">Hard to tell how many answers to pick</th><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td></tr>
+          <tr><th scope="row">Unclear which profile details are required</th><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="f"><i></i><span class="vh">Not raised</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td></tr>
+          <tr><th scope="row">“Plan ready” button didn’t clearly lead to the plan</th><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="f"><i></i><span class="vh">Not raised</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td></tr>
+          <tr><th scope="row">AI recipe changes weren’t explained or editable</th><td class="f"><i></i><span class="vh">Not raised</span></td><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td></tr>
+          <tr><th scope="row">Too few recipe filters</th><td class="f"><i></i><span class="vh">Not raised</span></td><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td></tr>
+          <tr><th scope="row">Sign-up divider hard to read</th><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="f"><i class="on"></i><span class="vh">Found</span></td><td class="s"><span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1</b></td></tr>
+        </tbody>
+      </table>
+      <figcaption>Issues logged in two tests of the first digital prototype. All seven were addressed in the final design.</figcaption>
+    </figure>
   </div>
   <div class="block">
     <h2>Reflection</h2>
@@ -535,6 +545,6 @@
   </div>
   <a class="next" href="scifm.html">Next project: SciFM Site Redesign</a>
 </div>
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
