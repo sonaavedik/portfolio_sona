@@ -687,3 +687,78 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   new MutationObserver(() => np.classList.toggle("on", b.getAttribute("aria-pressed") === "true"))
     .observe(b, { attributeFilter: ["aria-pressed"] });
 })();
+
+// Case study section menu, built from each page's section headings
+document.querySelectorAll(".page").forEach((page) => {
+  const heads = [...page.querySelectorAll(".block > h2, .navmap > h2")];
+  if (heads.length < 4) return;
+  const first = heads[0].parentElement,
+    toc = document.createElement("nav"),
+    row = document.createElement("div"),
+    calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let settle = () => {};
+  toc.className = "toc";
+  toc.setAttribute("aria-label", "Sections on this page");
+  const links = heads.map((h) => {
+    const a = document.createElement("a");
+    a.href = "#" + (h.id = h.id || "s-" + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+    a.textContent = h.textContent.trim();
+    a.onclick = (e) => {
+      e.preventDefault();
+      const gap = 96,
+        off = () => h.getBoundingClientRect().top - gap,
+        go = () => scrollBy({ top: off(), behavior: calm.matches ? "auto" : "smooth" });
+      // Images that load on the way can move the section, so settle on it at the end
+      settle();
+      let tries = 3;
+      const stop = (settle = () => {
+        clearInterval(t);
+        ["wheel", "touchstart", "keydown", "pointerdown"].forEach((n) => removeEventListener(n, stop));
+      });
+      let last = -1;
+      const t = setInterval(() => {
+        if (scrollY !== last) return (last = scrollY);
+        const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        if (Math.abs(off()) < 4 || (end && off() > 0) || !tries--) return stop();
+        go();
+      }, 120);
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((n) => addEventListener(n, stop, { passive: true }));
+      go();
+      h.tabIndex = -1;
+      h.style.outline = "none";
+      h.focus({ preventScroll: true });
+    };
+    row.append(a);
+    return a;
+  });
+  toc.append(row);
+  first.before(toc);
+  // A mouse wheel over the menu moves it sideways
+  toc.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || row.scrollWidth <= row.clientWidth) return;
+      e.preventDefault();
+      row.scrollLeft += e.deltaY;
+    },
+    { passive: false },
+  );
+  let now = -2;
+  const update = () => {
+    if (page.hidden) return;
+    let i = -1;
+    heads.forEach((h, n) => {
+      if (h.getBoundingClientRect().top < 150) i = n;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = heads.length - 1;
+    toc.classList.toggle("show", first.getBoundingClientRect().top < innerHeight * 0.6);
+    if (i === now) return;
+    now = i;
+    links.forEach((a, n) => (n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    row.scrollTo({ left: i < 0 ? 0 : links[i].offsetLeft - row.clientWidth / 2 + links[i].offsetWidth / 2, behavior: calm.matches ? "auto" : "smooth" });
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  addEventListener("hashchange", () => requestAnimationFrame(update));
+  update();
+});
