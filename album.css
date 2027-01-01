@@ -250,6 +250,21 @@ a:not(.ticket,.btn,.top a){color:var(--accent)}
 .rivals tbody th{border-left-width:1px}
 .rivals tbody td:last-child{border-right-width:1px}
 @media(max-width:720px){.rivals tbody :is(th,td){border:0}.rivals tbody tr{border:1px solid var(--edge)}}
+/* Competitor table and testing chart stay as wide as the text */
+@media(min-width:721px){
+.rivals{max-width:62ch}
+.rivals>p{max-width:none}
+.rivals thead th{padding-inline:14px;vertical-align:bottom}
+.rivals tbody :is(th,td){padding:13px 14px}
+.rivals thead th:first-child{width:29%}
+.rivals thead th:nth-child(2){width:38%}
+.page figure.sev{width:100%;max-width:62ch;box-sizing:border-box;padding:20px}
+.sev th,.sev td{padding-inline:4px}
+.sev .f,.sev thead th:nth-child(2),.sev thead th:nth-child(3){width:50px}
+.sev .s,.sev thead th:last-child{width:136px;padding-left:14px}
+.sev .pips{margin-right:7px}
+.sev .pips i{width:16px}
+}
 /* Case study section menu: a frosted pill at the bottom right, styled like the nav */
 .toc{position:fixed;z-index:80;right:max(12px,calc(50% - clamp(1120px,78vw,1600px)/2 - 4px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);max-width:min(600px,calc(100vw - 24px));padding:0 10px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:linear-gradient(rgba(52,52,56,.8),rgba(28,28,30,.84));-webkit-backdrop-filter:blur(30px) saturate(1.8) brightness(.6);backdrop-filter:blur(30px) saturate(1.8) brightness(.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 28px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
 .toc.show{opacity:1;visibility:visible;transform:none}
